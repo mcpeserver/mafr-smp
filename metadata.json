@@ -1,0 +1,6 @@
+{
+  "name": "MAFR SMP",
+  "description": "Selamat datang di MAFR SMP Sesion 2. Server Minecraft Survival Economy Java & Bedrock. Jelajahi world survival, afk coins, dan pvp arena.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
