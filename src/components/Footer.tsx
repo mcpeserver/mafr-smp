@@ -1,6 +1,7 @@
 import React from "react";
 import { siteConfig } from "../config/site";
 import { ArrowUp, Sparkles, Phone, MessageCircle } from "lucide-react";
+import Logo from "./Logo";
 
 export default function Footer() {
   const handleScrollToTop = () => {
@@ -17,12 +18,7 @@ export default function Footer() {
           {/* Logo & Description Column */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/logo.png"
-                alt="MAFR SMP Logo"
-                className="w-12 h-12 object-contain"
-                referrerPolicy="no-referrer"
-              />
+              <Logo className="w-12 h-12" />
               <div>
                 <span className="font-display font-bold text-xl text-white tracking-tight">{siteConfig.name}</span>
                 <p className="text-[10px] text-cyber-blue font-mono tracking-widest uppercase leading-none">

@@ -1,0 +1,21 @@
+{
+  "name": "MAFR SMP Official Landing Page",
+  "short_name": "MAFR SMP",
+  "description": "Website resmi Server Minecraft MAFR SMP - Survival Economy Sesion 2",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#bd00ff",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

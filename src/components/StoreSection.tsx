@@ -4,13 +4,17 @@ import { ShoppingBag, ChevronRight, Phone, MessageSquare, ShieldCheck, Sparkles 
 import { motion } from "motion/react";
 
 export default function StoreSection() {
-  const ranks = [
-    { name: "ELITE", color: "from-blue-500 to-indigo-600", border: "border-blue-500/30", text: "text-blue-400" },
-    { name: "EPIC", color: "from-cyan-500 to-teal-500", border: "border-cyan-500/30", text: "text-cyan-400" },
-    { name: "LEGEND", color: "from-amber-500 to-orange-500", border: "border-amber-500/30", text: "text-amber-400" },
-    { name: "ZENITH", color: "from-cyber-purple to-pink-500", border: "border-cyber-purple/35", text: "text-cyber-purple" },
-    { name: "IMMORTAL 👑", color: "from-yellow-400 to-amber-600", border: "border-yellow-400/35", text: "text-yellow-400", glow: true },
-  ];
+  const getRankStyle = (name: string, index: number) => {
+    const styles = [
+      { color: "from-blue-500 to-indigo-600", border: "border-blue-500/30", text: "text-blue-400" },
+      { color: "from-cyan-500 to-teal-500", border: "border-cyan-500/30", text: "text-cyan-400" },
+      { color: "from-amber-500 to-orange-500", border: "border-amber-500/30", text: "text-amber-400" },
+      { color: "from-cyber-purple to-pink-500", border: "border-cyber-purple/35", text: "text-cyber-purple" },
+      { color: "from-yellow-400 to-amber-600", border: "border-yellow-400/35", text: "text-yellow-400", glow: true }
+    ];
+    // fallback or loop back if indices exceed
+    return styles[index % styles.length];
+  };
 
   const formatWhatsAppLink = (number: string) => {
     // Clean string to get only digits, and replace starting + with country code
@@ -75,37 +79,54 @@ export default function StoreSection() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "-100px" }}
-              className="space-y-3.5"
+              className="space-y-4"
             >
-              {ranks.map((rank) => (
-                <motion.div
-                  key={rank.name}
-                  variants={itemVariants}
-                  whileHover={{ x: 6 }}
-                  className={`p-5 rounded-2xl bg-dark-obsidian border flex items-center justify-between transition-all duration-300 relative overflow-hidden ${rank.border} ${
-                    rank.glow ? "glow-purple" : ""
-                  }`}
-                >
-                  {/* Glowing background stripes */}
-                  <div className={`absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l ${rank.color} opacity-5 -skew-x-12`} />
+              {siteConfig.ranks.map((rank, idx) => {
+                const style = getRankStyle(rank.name, idx);
+                return (
+                  <motion.div
+                    key={rank.name}
+                    variants={itemVariants}
+                    whileHover={{ x: 6 }}
+                    className={`p-6 rounded-2xl bg-dark-obsidian border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300 relative overflow-hidden ${style.border} ${
+                      style.glow ? "glow-purple" : ""
+                    }`}
+                  >
+                    {/* Glowing background stripes */}
+                    <div className={`absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l ${style.color} opacity-5 -skew-x-12`} />
 
-                  <div className="flex items-center gap-4">
-                    {/* Circle rank accent */}
-                    <div className={`w-3 h-3 rounded-full bg-gradient-to-r ${rank.color} shrink-0`} />
-                    <span className={`font-display font-extrabold text-lg md:text-xl tracking-wider ${rank.text}`}>
-                      {rank.name}
-                    </span>
-                  </div>
+                    <div className="space-y-3 relative z-10">
+                      <div className="flex items-center gap-3">
+                        {/* Circle rank accent */}
+                        <div className={`w-3 h-3 rounded-full bg-gradient-to-r ${style.color} shrink-0`} />
+                        <span className={`font-display font-extrabold text-xl tracking-wider ${style.text}`}>
+                          {rank.name}
+                        </span>
+                        <span className="text-xs font-mono font-bold bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-md text-gray-300">
+                          {rank.price}
+                        </span>
+                      </div>
 
-                  {/* Right hand pill indicator */}
-                  <div className="flex items-center gap-1">
-                    <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">
-                      Official Tier
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-gray-600" />
-                  </div>
-                </motion.div>
-              ))}
+                      {/* Features bullets */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {rank.features.map((feature, fIdx) => (
+                          <span key={fIdx} className="text-[10px] font-mono bg-black/40 text-gray-400 border border-white/5 px-2 py-0.5 rounded-md">
+                            ✓ {feature}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Right hand pill indicator */}
+                    <div className="flex items-center gap-2 self-end sm:self-center relative z-10">
+                      <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                        Official Tier
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-gray-600" />
+                    </div>
+                  </motion.div>
+                );
+              })}
             </motion.div>
           </div>
 

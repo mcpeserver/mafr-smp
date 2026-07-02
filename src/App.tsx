@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import ServerInfo from "./components/ServerInfo";
 import WorldSection from "./components/WorldSection";
 import RulesSection from "./components/RulesSection";
 import StaffSection from "./components/StaffSection";
 import StoreSection from "./components/StoreSection";
 import SocialSection from "./components/SocialSection";
 import Footer from "./components/Footer";
-import { ArrowUp, Check, Info } from "lucide-react";
+import ScrollProgress from "./components/ScrollProgress";
+import BackToTop from "./components/BackToTop";
+import { Check } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 export default function App() {
@@ -63,10 +66,7 @@ export default function App() {
     <div className="min-h-screen bg-black text-gray-100 flex flex-col font-sans">
       
       {/* Scroll Progress Bar at the very top */}
-      <div 
-        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyber-blue via-cyber-purple to-pink-500 z-[100] transition-all duration-100"
-        style={{ width: `${scrollProgress}%` }}
-      />
+      <ScrollProgress progress={scrollProgress} />
 
       {/* Header component */}
       <Header onCopyIP={handleCopyIP} copiedIP={copiedIP} />
@@ -74,6 +74,7 @@ export default function App() {
       {/* Main content sections */}
       <main className="flex-grow">
         <Hero onCopyIP={handleCopyIP} copiedIP={copiedIP} />
+        <ServerInfo onCopyIP={handleCopyIP} copiedIP={copiedIP} />
         <WorldSection />
         <RulesSection />
         <StaffSection />
@@ -85,20 +86,7 @@ export default function App() {
       <Footer />
 
       {/* Floating Action: Scroll Back To Top Button */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            onClick={handleScrollToTop}
-            className="fixed bottom-6 right-6 z-40 p-3.5 bg-gradient-to-tr from-cyber-purple to-cyber-blue hover:from-cyber-purple hover:to-cyber-blue text-white rounded-xl shadow-lg border border-cyber-purple/30 hover:border-cyber-blue transition duration-300 hover:scale-110 active:scale-95 cursor-pointer glow-purple"
-            title="Kembali Ke Atas"
-          >
-            <ArrowUp className="w-5 h-5" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <BackToTop show={showScrollTop} onClick={handleScrollToTop} />
 
       {/* Toast Notification for Success Copied IP */}
       <AnimatePresence>

@@ -2,6 +2,7 @@ import React from "react";
 import { siteConfig } from "../config/site";
 import { Copy, Check, Sparkles, ShoppingBag, Terminal, Globe, ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
+import Logo from "./Logo";
 
 interface HeroProps {
   onCopyIP: (ip: string, type: string) => void;
@@ -17,9 +18,15 @@ export default function Hero({ onCopyIP, copiedIP }: HeroProps) {
       {/* Background Image with Cinematic Overlays */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/hero-bg.webp"
+          src="/hero-bg.jpg"
           alt="Minecraft World Background"
           className="w-full h-full object-cover opacity-35 filter brightness-50"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (!img.src.endsWith("/hero-bg.webp")) {
+              img.src = "/hero-bg.webp";
+            }
+          }}
           referrerPolicy="no-referrer"
         />
         {/* Gradients to blend background into pure black */}
@@ -41,14 +48,13 @@ export default function Hero({ onCopyIP, copiedIP }: HeroProps) {
           className="relative mb-6"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-cyber-purple to-cyber-blue rounded-full blur-2xl opacity-40 animate-pulse" />
-          <motion.img
-            src="/logo.png"
-            alt="MAFR SMP Logo"
-            className="relative w-36 h-36 md:w-44 md:h-44 object-contain"
+          <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-            referrerPolicy="no-referrer"
-          />
+            className="relative"
+          >
+            <Logo className="w-36 h-36 md:w-44 md:h-44" />
+          </motion.div>
         </motion.div>
 
         {/* Server Creation Info */}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { siteConfig } from "../config/site";
 import { Copy, Check, Menu, X, Globe, Sparkles } from "lucide-react";
+import Logo from "./Logo";
 
 interface HeaderProps {
   onCopyIP: (ip: string, type: string) => void;
@@ -61,12 +62,7 @@ export default function Header({ onCopyIP, copiedIP }: HeaderProps) {
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
           {/* Logo & Branding */}
           <a href="#beranda" className="flex items-center gap-3 group">
-            <img
-              src="/logo.png"
-              alt="MAFR SMP Logo"
-              className="w-10 h-10 object-contain transition duration-300 group-hover:scale-110"
-              referrerPolicy="no-referrer"
-            />
+            <Logo className="w-10 h-10 transition duration-300 group-hover:scale-110" />
             <div>
               <div className="font-display font-bold text-lg md:text-xl text-white tracking-tight flex items-center gap-1.5">
                 {siteConfig.name}

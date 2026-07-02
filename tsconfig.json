@@ -22,5 +22,15 @@
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
-  }
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "app",
+    "next.config.ts",
+    "tailwind.config.ts",
+    "node_modules",
+    "dist"
+  ]
 }
