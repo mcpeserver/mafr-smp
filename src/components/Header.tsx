@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { siteConfig } from "../config/site";
 import { Copy, Check, Menu, X, Globe, Sparkles } from "lucide-react";
 import Logo from "./Logo";
+import { motion } from "motion/react";
 
 interface HeaderProps {
   onCopyIP: (ip: string, type: string) => void;
@@ -14,9 +15,9 @@ export default function Header({ onCopyIP, copiedIP }: HeaderProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -32,31 +33,39 @@ export default function Header({ onCopyIP, copiedIP }: HeaderProps) {
   return (
     <header className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
       {/* Top Banner Watermark (RAN DEV) */}
-      <div className="w-full bg-gradient-to-r from-cyber-purple/90 via-black to-cyber-blue/90 border-b border-cyber-purple/20 py-2 px-4 text-center text-xs md:text-sm font-medium tracking-wide">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-white">
-          <span className="inline-flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-cyber-blue animate-pulse" />
-            Developed by <strong className="text-cyber-blue">{siteConfig.developer.name}</strong>
-          </span>
-          <span className="hidden sm:inline text-white/50">|</span>
-          <a
-            href={`https://wa.me/${siteConfig.developer.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-cyber-blue hover:text-cyber-blue transition duration-200"
-          >
-            WhatsApp: {siteConfig.developer.whatsapp}
-          </a>
-          <span className="text-white/80">— {siteConfig.developer.pitch}</span>
+      <motion.div
+        initial={{ y: -50, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="w-full bg-gradient-to-r from-cyber-purple via-black to-cyber-blue border-b border-cyber-purple/20 transition-all duration-300 px-4 text-center"
+      >
+        <div className={`max-w-7xl mx-auto flex items-center justify-center gap-2 text-white font-mono tracking-wide ${
+          isScrolled ? "py-1 text-[10px]" : "py-2 text-xs md:text-sm"
+        } transition-all duration-300`}>
+          <Sparkles className="w-3.5 h-3.5 text-cyber-blue animate-pulse shrink-0" />
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <span>Developed by</span>
+            <strong className="text-cyber-blue font-bold">{siteConfig.developer.name}</strong>
+            <a
+              href={`https://wa.me/${siteConfig.developer.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-cyber-blue hover:text-cyber-blue transition duration-200 font-bold"
+            >
+              (WhatsApp: {siteConfig.developer.whatsapp})
+            </a>
+            <span className="hidden sm:inline text-white/50">|</span>
+            <span className="text-white/80 hidden md:inline">{siteConfig.developer.pitch}</span>
+          </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Main Header / Navbar */}
       <nav
         className={`w-full transition-all duration-300 border-b ${
           isScrolled
-            ? "bg-black/95 border-cyber-purple/20 shadow-lg glow-purple py-3"
-            : "bg-black/40 border-transparent py-4"
+            ? "bg-black/95 border-cyber-purple/35 shadow-lg shadow-cyber-purple/10 py-2.5"
+            : "bg-black/40 border-transparent py-4.5"
         } backdrop-blur-md`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
