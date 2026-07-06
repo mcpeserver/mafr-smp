@@ -13,11 +13,59 @@ import BackToTop from "./components/BackToTop";
 import { Check } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
+export interface DevConfig {
+  name: string;
+  contact: {
+    phone: string;
+    whatsapp: string;
+  };
+  community: {
+    name: string;
+    website: string;
+    discord: string;
+  };
+  website: {
+    portfolio: string;
+  };
+}
+
 export default function App() {
   const [copiedIP, setCopiedIP] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [devConfig, setDevConfig] = useState<DevConfig>({
+    name: "Ran Dev",
+    contact: {
+      phone: "0895602592430",
+      whatsapp: "0895602592430"
+    },
+    community: {
+      name: "Ran Dev Community",
+      website: "https://community.randev.com",
+      discord: "https://discord.gg/9KUN2byKRM"
+    },
+    website: {
+      portfolio: "https://sfl.gl/x2ic"
+    }
+  });
+
+  // Fetch Developer configuration from API endpoint
+  useEffect(() => {
+    fetch("https://raw.githubusercontent.com/mcpeserver/MyAPI/main/config.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("Network response error");
+        return res.json();
+      })
+      .then((data) => {
+        if (data && data.name) {
+          setDevConfig(data);
+        }
+      })
+      .catch((err) => {
+        console.warn("Using default static developer config fallback:", err);
+      });
+  }, []);
 
   // Monitor scroll for Scroll Progress and Back-to-Top visibility
   useEffect(() => {
@@ -69,7 +117,7 @@ export default function App() {
       <ScrollProgress progress={scrollProgress} />
 
       {/* Header component */}
-      <Header onCopyIP={handleCopyIP} copiedIP={copiedIP} />
+      <Header onCopyIP={handleCopyIP} copiedIP={copiedIP} devConfig={devConfig} />
 
       {/* Main content sections */}
       <main className="flex-grow">
@@ -83,7 +131,7 @@ export default function App() {
       </main>
 
       {/* Footer component */}
-      <Footer />
+      <Footer devConfig={devConfig} />
 
       {/* Floating Action: Scroll Back To Top Button */}
       <BackToTop show={showScrollTop} onClick={handleScrollToTop} />

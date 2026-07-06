@@ -3,13 +3,15 @@ import { siteConfig } from "../config/site";
 import { Copy, Check, Menu, X, Globe, Sparkles } from "lucide-react";
 import Logo from "./Logo";
 import { motion } from "motion/react";
+import { DevConfig } from "../App";
 
 interface HeaderProps {
   onCopyIP: (ip: string, type: string) => void;
   copiedIP: string | null;
+  devConfig?: DevConfig;
 }
 
-export default function Header({ onCopyIP, copiedIP }: HeaderProps) {
+export default function Header({ onCopyIP, copiedIP, devConfig }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -37,25 +39,61 @@ export default function Header({ onCopyIP, copiedIP }: HeaderProps) {
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="w-full bg-gradient-to-r from-cyber-purple via-black to-cyber-blue border-b border-cyber-purple/20 transition-all duration-300 px-4 text-center"
+        className="w-full bg-gradient-to-r from-cyber-purple via-black to-cyber-blue border-b border-cyber-purple/20 transition-all duration-300 px-4 py-1.5 md:py-1 text-center"
       >
-        <div className={`max-w-7xl mx-auto flex items-center justify-center gap-2 text-white font-mono tracking-wide ${
-          isScrolled ? "py-1 text-[10px]" : "py-2 text-xs md:text-sm"
+        <div className={`max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-1 text-white font-mono tracking-wide ${
+          isScrolled ? "text-[10px]" : "text-[11px] md:text-xs"
         } transition-all duration-300`}>
-          <Sparkles className="w-3.5 h-3.5 text-cyber-blue animate-pulse shrink-0" />
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            <span>Developed by</span>
-            <strong className="text-cyber-blue font-bold">{siteConfig.developer.name}</strong>
+          {/* Developer Contact Info */}
+          <div className="flex items-center gap-1.5 justify-center flex-wrap">
+            <Sparkles className="w-3 h-3 text-cyber-blue animate-pulse shrink-0" />
+            <span>Developed by <strong className="text-cyber-blue font-bold">{devConfig?.name || "Ran Dev"}</strong></span>
             <a
-              href={`https://wa.me/${siteConfig.developer.whatsapp}`}
+              href={`https://wa.me/${devConfig?.contact.whatsapp || "0895602592430"}`}
               target="_blank"
               rel="noopener noreferrer"
               className="underline decoration-cyber-blue hover:text-cyber-blue transition duration-200 font-bold"
             >
-              (WhatsApp: {siteConfig.developer.whatsapp})
+              (WA: {devConfig?.contact.whatsapp || "0895602592430"})
             </a>
-            <span className="hidden sm:inline text-white/50">|</span>
-            <span className="text-white/80 hidden md:inline">{siteConfig.developer.pitch}</span>
+          </div>
+
+          {/* Developer Community Name & Website */}
+          <div className="flex items-center gap-1.5 justify-center flex-wrap">
+            <span className="text-white/30 hidden md:inline">|</span>
+            <span className="text-gray-400">Komunitas:</span>
+            <a
+              href={devConfig?.community.website || "https://community.randev.com"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pink-400 font-bold hover:text-pink-300 hover:underline transition duration-200"
+            >
+              {devConfig?.community.name || "Ran Dev Community"}
+            </a>
+            {devConfig?.community.discord && (
+              <a
+                href={devConfig.community.discord}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-1.5 py-0.2 rounded hover:bg-indigo-500/40"
+              >
+                Join Discord
+              </a>
+            )}
+          </div>
+
+          {/* Portfolio Website (View Other Server Websites) */}
+          <div className="flex items-center gap-1.5 justify-center">
+            <span className="text-white/30 hidden md:inline">|</span>
+            <a
+              href={devConfig?.website.portfolio || "https://sfl.gl/x2ic"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/10 hover:bg-white/20 rounded border border-white/15 text-cyber-blue font-bold text-[9px] md:text-[10px] tracking-tight transition duration-200"
+              title="Lihat Website Server Lain"
+            >
+              <span>🔗 Lihat Website Lain</span>
+            </a>
           </div>
         </div>
       </motion.div>
@@ -72,15 +110,9 @@ export default function Header({ onCopyIP, copiedIP }: HeaderProps) {
           {/* Logo & Branding */}
           <a href="#beranda" className="flex items-center gap-3 group">
             <Logo className="w-10 h-10 transition duration-300 group-hover:scale-110" />
-            <div>
-              <div className="font-display font-bold text-lg md:text-xl text-white tracking-tight flex items-center gap-1.5">
-                {siteConfig.name}
-                <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" title="Server Online" />
-              </div>
-              <p className="text-[10px] text-cyber-blue font-mono uppercase tracking-widest leading-none">
-                {siteConfig.server.type}
-              </p>
-            </div>
+            <span className="font-display font-bold text-lg md:text-xl text-white tracking-wider">
+              {siteConfig.name}
+            </span>
           </a>
 
           {/* Desktop Navigation */}
